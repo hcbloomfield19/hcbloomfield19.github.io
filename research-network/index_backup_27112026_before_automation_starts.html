@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Research Network</title>
+
+
+    <!-- Satoshi font -->
+
+    <link
+        href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        body {
+            margin: 0;
+
+            font-family:
+                'Satoshi',
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #ffffff;
+
+            color: #444444;
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+            position: relative;
+
+            background: #000000;
+
+            color: #ffffff;
+
+            text-align: center;
+
+            padding: 55px 340px;
+
+            border-bottom: 8px solid #f4c542;
+        }
+
+
+        .header-logo {
+            position: absolute;
+
+            left: 30px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 300px;
+
+            height: auto;
+        }
+
+
+        header h1 {
+            margin: 0 0 8px;
+
+            font-size: 38px;
+
+            font-weight: 700;
+        }
+
+
+        header p {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: 17px;
+
+            font-weight: 400;
+        }
+
+
+        /* =========================================
+           MAIN CONTENT
+        ========================================= */
+
+        main {
+            max-width: 1100px;
+
+            margin: 35px auto;
+
+            padding: 0 20px;
+        }
+
+
+        /* =========================================
+           SEARCH
+        ========================================= */
+
+        #search {
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 15px;
+
+            margin-bottom: 10px;
+
+            border: 2px solid #cccccc;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #444444;
+
+            font-family:
+                'Satoshi',
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            font-size: 16px;
+        }
+
+
+        #search:focus {
+            outline: none;
+
+            border-color: #e85d2a;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(244, 197, 66, 0.35);
+        }
+
+
+        /* =========================================
+           OPPORTUNITY FILTERS
+        ========================================= */
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin: 4px 0 18px;
+        }
+
+        .filter-label {
+            margin-right: 4px;
+            color: #555555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .filter-button {
+            border: 0;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-family: 'Satoshi', Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.65;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            opacity: 1;
+        }
+
+        .filter-button.active {
+            box-shadow: 0 0 0 2px #444444;
+        }
+
+        .filter-mentor { background: #e6ad24; color: #333333; }
+        .filter-mentee { background: #ffe68a; color: #333333; }
+        .filter-stsm-looking { background: #f6aaa3; color: #333333; }
+        .filter-stsm-host { background: #d94b43; color: #ffffff; }
+        .clear-filters { background: #eeeeee; color: #444444; }
+
+        .wg-filters {
+            margin-top: -7px;
+        }
+
+        .filter-wg1 { background: #f4c542; color: #444444; }
+        .filter-wg2 { background: #eea13a; color: #ffffff; }
+        .filter-wg3 { background: #ee8a32; color: #ffffff; }
+        .filter-wg4 { background: #e85d2a; color: #ffffff; }
+        .filter-wg5 { background: #d94b43; color: #ffffff; }
+
+
+        /* =========================================
+           RESEARCH NETWORK MAP
+        ========================================= */
+
+        .network-map-section {
+            margin: 12px 0 32px;
+            padding: 20px;
+            background: #f7f7f7;
+            border-radius: 10px;
+        }
+
+        .network-map-section h2 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            color: #222222;
+        }
+
+        .network-map-section p {
+            margin: 0 0 12px;
+            color: #666666;
+            font-size: 13px;
+        }
+
+        #research-map {
+            width: 100%;
+            height: 430px;
+        }
+
+        @media (max-width: 700px) {
+            #research-map {
+                height: 300px;
+            }
+        }
+
+
+        #result-count {
+            color: #444444;
+            margin-bottom: 25px;
+            font-size: 17px;
+            padding: 12px 15px;
+            background: #fff9e8;
+            border-left: 4px solid #f4c542;
+            border-radius: 6px;
+        }
+
+        #result-count strong {
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           RESEARCHER GRID
+        ========================================= */
+
+        #people {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(260px, 1fr)
+                );
+
+            gap: 20px;
+        }
+
+
+        /* =========================================
+           RESEARCHER CARD
+        ========================================= */
+
+        .card {
+            background: #ffffff;
+
+            padding: 22px;
+
+            border: 1px solid #dddddd;
+
+            border-top: 5px solid #d94b43;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.07);
+
+            transition:
+                transform 0.15s ease,
+                box-shadow 0.15s ease;
+        }
+
+
+        .card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 7px 18px
+                rgba(0, 0, 0, 0.11);
+        }
+
+
+        .card h2 {
+            margin: 0 0 7px;
+
+            color: #444444;
+
+            font-size: 21px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           COUNTRY + FLAG
+        ========================================= */
+
+        .country {
+            display: flex;
+
+            align-items: center;
+
+            color: #777777;
+
+            font-size: 13px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .country-flag {
+            width: 24px;
+
+            height: auto;
+
+            margin-right: 7px;
+
+            border-radius: 2px;
+
+            box-shadow:
+                0 0 0 1px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =========================================
+           ROLE + INSTITUTION
+        ========================================= */
+
+        .role {
+            color: #777777;
+
+            font-size: 14px;
+
+            margin: 0 0 5px;
+
+            font-weight: 400;
+        }
+
+
+        .institution {
+            color: #444444;
+
+            font-weight: 600;
+
+            font-size: 14px;
+
+            margin: 0 0 14px;
+        }
+
+
+        /* =========================================
+           BIOGRAPHY
+        ========================================= */
+
+        .bio {
+            color: #555555;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =========================================
+           OPPORTUNITY BADGES
+        ========================================= */
+
+        .badge {
+            display: inline-block;
+
+            padding: 6px 9px;
+
+            margin: 3px 3px 3px 0;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        /* Available to mentor */
+
+        .mentor {
+            background: #e6ad24;
+
+            color: #333333;
+        }
+
+
+        /* Looking for a mentor */
+
+        .mentee {
+            background: #ffe68a;
+
+            color: #333333;
+        }
+
+
+        /* Looking to do an STSM */
+
+        .stsm-looking {
+            background: #f6aaa3;
+
+            color: #333333;
+        }
+
+
+        /* Available to host an STSM */
+
+        .stsm-host {
+            background: #d94b43;
+
+            color: #ffffff;
+        }
+
+
+        /* =========================================
+           RESEARCH INTEREST TAGS
+        ========================================= */
+
+        .tag {
+            display: inline-block;
+
+            background: #eeeeee;
+
+            color: #555555;
+
+            padding: 5px 8px;
+
+            margin: 3px 3px 0 0;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            font-weight: 500;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 25px 15px 30px;
+            }
+
+
+            .header-logo {
+                position: static;
+
+                transform: none;
+
+                display: block;
+
+                width: 340px;
+
+                max-width: 100%;
+
+                margin: 0 auto 22px;
+            }
+
+
+            header h1 {
+                font-size: 35px;
+            }
+
+
+            main {
+                padding: 0 18px;
+            }
+
+
+            #people {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        .membership { font-size: 13px; color: #555555; margin: 0 0 12px; font-weight: 600; }
+        .map-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+        #country-selection { font-size: 14px; font-weight: 600; }
+        .welcome-intro {
+            font-size: 22px;
+            line-height: 1.6;
+        }
+
+        @media (min-width: 701px) and (max-width: 1100px) {
+            header { padding: 35px 20px; }
+            .header-logo {
+                position: static;
+                transform: none;
+                display: block;
+                margin: 0 auto 22px;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .welcome-intro { font-size: 20px; }
+        }
+        .country-filter-row { margin: 4px 0 14px; }
+        .country-filter-button { display: inline-flex; align-items: center; justify-content: center; background: white; border: 1px solid #ddd; border-radius: 5px; padding: 5px; cursor: pointer; }
+        .country-filter-button img { width: 32px; height: auto; display: block; }
+        .country-filter-button:hover, .country-filter-button:focus-visible { outline: 2px solid #e6ad24; }
+        .country-filter-button.active { outline: 2px solid #444; background: #fff1c2; }
+
+        .join-network {
+            margin: 24px 0 28px;
+            padding: 34px 24px;
+            background: #ffe0b8;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+        .join-network h2 { margin: 0 0 8px; font-size: 30px; color: #222; }
+        .join-network p { max-width: 680px; margin: 0 auto 22px; font-size: 17px; line-height: 1.55; }
+        .join-network .join-button {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #000; color: #fff; padding: 14px 23px;
+            border-radius: 13px; font-size: 16px; font-weight: 700;
+            text-decoration: none;
+        }
+        .join-network .join-button:hover { background: #333; }
+        .join-network .join-button:focus-visible { outline: 3px solid #f4c542; outline-offset: 4px; }
+        .opportunity-guidance { margin: -8px 0 22px; color: #555555; font-size: 14px; line-height: 1.5; }
+        .opportunity-guidance p { margin: 0 0 6px; }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header>
+
+
+        <img
+            src="anticipate-logo-bbcw.png"
+            alt="ANTICIPATE"
+            class="header-logo"
+        >
+
+
+        <h1>
+            RESEARCH NETWORK
+        </h1>
+
+
+        <p>
+             Find researchers, mentors and opportunities for collaboration.
+        </p>
+
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main>
+
+<p class="welcome-intro"> Welcome to our open directory of researchers, policy-makers, and practitioners working in or alongside the ANTICIPATE team on challenges associated with multi-hazard risk and resilience. </p>
+
+        <section class="join-network" aria-labelledby="join-network-title">
+            <h2 id="join-network-title">Join the network</h2>
+            <p>The directory is open to Management Committee representatives, Working Group participants and any researcher, policy-maker or practitioner with an interest in multi-hazard risk and resilience. Submit your bio in about 3 minutes. The directory is updated every Friday at 4pm.</p>
+            <!-- Replace # with the Google Forms URL when ready. -->
+            <a class="join-button" href="#" target="_blank" rel="noopener noreferrer" onclick="if (this.getAttribute('href') === '#') return false;">Add your bio <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <input
+            id="search"
+            type="search"
+            placeholder="Search researchers..."
+        >
+
+
+        <div class="filters country-filter-row" id="country-filters" aria-label="Filter by country">
+            <span class="filter-label">COUNTRY</span>
+        </div>
+
+        <div class="filters" aria-label="Opportunity filters">
+            <span class="filter-label">Filter by opportunity:</span>
+
+            <button type="button" class="filter-button filter-mentor" data-filter="availableToMentor" aria-pressed="false">
+                Available to mentor
+            </button>
+
+            <button type="button" class="filter-button filter-mentee" data-filter="lookingForMentor" aria-pressed="false">
+                Looking for a mentor
+            </button>
+
+            <button type="button" class="filter-button filter-stsm-looking" data-filter="lookingForSTSM" aria-pressed="false">
+                Looking to do an STSM
+            </button>
+
+            <button type="button" class="filter-button filter-stsm-host" data-filter="availableToHostSTSM" aria-pressed="false">
+                Available to host an STSM
+            </button>
+
+            <button type="button" class="filter-button clear-filters" id="clear-filters">
+                Clear filters
+            </button>
+        </div>
+
+        <div class="opportunity-guidance">
+            <p>Mentoring in ANTICIPATE is informal and self-organised. Feel free to reach out to anyone who is showing the appropriate 'flags' for a discussion!</p>
+            <p>See the website for current STSM opportunities and details of the next call.</p>
+        </div>
+
+        <div class="filters wg-filters" aria-label="Working group filters">
+            <span class="filter-label">Filter by Working Group:</span>
+
+            <button type="button" class="filter-button filter-wg1" data-wg="WG1" aria-pressed="false">WG1</button>
+            <button type="button" class="filter-button filter-wg2" data-wg="WG2" aria-pressed="false">WG2</button>
+            <button type="button" class="filter-button filter-wg3" data-wg="WG3" aria-pressed="false">WG3</button>
+            <button type="button" class="filter-button filter-wg4" data-wg="WG4" aria-pressed="false">WG4</button>
+            <button type="button" class="filter-button filter-wg5" data-wg="WG5" aria-pressed="false">WG5</button>
+        </div>
+
+
+        <p id="result-count" aria-live="polite"></p>
+
+
+
+        <section class="network-map-section" aria-labelledby="research-map-title">
+            <h2 id="research-map-title">Research network around the world</h2>
+            <p>Hover over a country to see its researcher count. Click a country to filter the cards; click it again to deselect. Drag or zoom to explore the world. Counts show the full network.</p>
+            <div class="map-controls">
+                <span id="country-selection" aria-live="polite">All countries</span>
+                <button type="button" class="filter-button clear-filters" id="clear-country">Clear country</button>
+                <button type="button" class="filter-button clear-filters" id="reset-map">Europe view</button>
+            </div>
+            <div id="research-map" aria-label="World map showing the number of researchers by country"></div>
+        </section>
+
+
+        <div id="people"></div>
+
+
+    </main>
+
+
+    <!-- =========================================
+         LOAD RESEARCHER DATA
+    ========================================== -->
+
+
+    <!-- World map library -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+
+    <script src="people.js"></script>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        const peopleContainer =
+            document.getElementById("people");
+
+
+        const resultCount =
+            document.getElementById("result-count");
+
+
+        const searchBox =
+            document.getElementById("search");
+
+
+        const filterButtons =
+            document.querySelectorAll(".filter-button[data-filter]");
+
+
+        const clearFiltersButton =
+            document.getElementById("clear-filters");
+
+
+        const wgFilterButtons =
+            document.querySelectorAll(".filter-button[data-wg]");
+
+
+        const activeFilters = new Set();
+        const activeWGFilters = new Set();
+        let activeCountry = null;
+        let activeCountryName = "";
+        let refreshMapSelection = function() {};
+        function setCountry(code, name) {
+            activeCountry = code;
+            activeCountryName = code ? name : "";
+            document.getElementById("country-selection").textContent = code ? "Country: " + name : "All countries";
+            document.querySelectorAll(".country-filter-button").forEach(function(button) {
+                const selected = button.dataset.country === activeCountry;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
+            refreshMapSelection();
+        }
+        function mapCountryCode(person) {
+            const name = String(person.country || "").trim();
+            const key = Object.keys(countryCodes).find(k => k.toLowerCase() === name.toLowerCase());
+            const code = key ? countryCodes[key] : (/^(England|Scotland|Wales|Northern Ireland)$/i.test(name) ? "gb" : "");
+            return code.split("-")[0].toUpperCase();
+        }
+        function flagEmoji(code) {
+            return /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...Array.from(code, c => 127397 + c.charCodeAt(0))) : "";
+        }
+
+
+
+        /* Country codes used for flag images */
+
+        const countryCodes = {
+
+    "Afghanistan": "af",
+    "Albania": "al",
+    "Algeria": "dz",
+    "Andorra": "ad",
+    "Angola": "ao",
+    "Antigua and Barbuda": "ag",
+    "Argentina": "ar",
+    "Armenia": "am",
+    "Australia": "au",
+    "Austria": "at",
+    "Azerbaijan": "az",
+
+    "Bahamas": "bs",
+    "Bahrain": "bh",
+    "Bangladesh": "bd",
+    "Barbados": "bb",
+    "Belarus": "by",
+    "Belgium": "be",
+    "Belize": "bz",
+    "Benin": "bj",
+    "Bhutan": "bt",
+    "Bolivia": "bo",
+    "Bosnia and Herzegovina": "ba",
+    "Botswana": "bw",
+    "Brazil": "br",
+    "Brunei": "bn",
+    "Bulgaria": "bg",
+    "Burkina Faso": "bf",
+    "Burundi": "bi",
+
+    "Cabo Verde": "cv",
+    "Cambodia": "kh",
+    "Cameroon": "cm",
+    "Canada": "ca",
+    "Central African Republic": "cf",
+    "Chad": "td",
+    "Chile": "cl",
+    "China": "cn",
+    "Colombia": "co",
+    "Comoros": "km",
+    "Congo": "cg",
+    "Costa Rica": "cr",
+    "Croatia": "hr",
+    "Cuba": "cu",
+    "Cyprus": "cy",
+    "Czech Republic": "cz",
+    "Czechia": "cz",
+
+    "Democratic Republic of the Congo": "cd",
+    "Denmark": "dk",
+    "Djibouti": "dj",
+    "Dominica": "dm",
+    "Dominican Republic": "do",
+
+    "Ecuador": "ec",
+    "Egypt": "eg",
+    "El Salvador": "sv",
+    "Equatorial Guinea": "gq",
+    "Eritrea": "er",
+    "Estonia": "ee",
+    "Eswatini": "sz",
+    "Ethiopia": "et",
+
+    "Fiji": "fj",
+    "Finland": "fi",
+    "France": "fr",
+
+    "Gabon": "ga",
+    "Gambia": "gm",
+    "Georgia": "ge",
+    "Germany": "de",
+    "Ghana": "gh",
+    "Greece": "gr",
+    "Grenada": "gd",
+    "Guatemala": "gt",
+    "Guinea": "gn",
+    "Guinea-Bissau": "gw",
+    "Guyana": "gy",
+
+    "Haiti": "ht",
+    "Honduras": "hn",
+    "Hungary": "hu",
+
+    "Iceland": "is",
+    "India": "in",
+    "Indonesia": "id",
+    "Iran": "ir",
+    "Iraq": "iq",
+    "Ireland": "ie",
+    "Israel": "il",
+    "Italy": "it",
+
+    "Ivory Coast": "ci",
+
+    "Jamaica": "jm",
+    "Japan": "jp",
+    "Jordan": "jo",
+
+    "Kazakhstan": "kz",
+    "Kenya": "ke",
+    "Kiribati": "ki",
+    "Kuwait": "kw",
+    "Kyrgyzstan": "kg",
+
+    "Laos": "la",
+    "Latvia": "lv",
+    "Lebanon": "lb",
+    "Lesotho": "ls",
+    "Liberia": "lr",
+    "Libya": "ly",
+    "Liechtenstein": "li",
+    "Lithuania": "lt",
+    "Luxembourg": "lu",
+
+    "Madagascar": "mg",
+    "Malawi": "mw",
+    "Malaysia": "my",
+    "Maldives": "mv",
+    "Mali": "ml",
+    "Malta": "mt",
+    "Marshall Islands": "mh",
+    "Mauritania": "mr",
+    "Mauritius": "mu",
+    "Mexico": "mx",
+    "Micronesia": "fm",
+    "Moldova": "md",
+    "Monaco": "mc",
+    "Mongolia": "mn",
+    "Montenegro": "me",
+    "Morocco": "ma",
+    "Mozambique": "mz",
+    "Myanmar": "mm",
+
+    "Namibia": "na",
+    "Nauru": "nr",
+    "Nepal": "np",
+    "Netherlands": "nl",
+    "New Zealand": "nz",
+    "Nicaragua": "ni",
+    "Niger": "ne",
+    "Nigeria": "ng",
+    "North Korea": "kp",
+    "North Macedonia": "mk",
+    "Norway": "no",
+
+    "Oman": "om",
+
+    "Pakistan": "pk",
+    "Palau": "pw",
+    "Palestine": "ps",
+    "Panama": "pa",
+    "Papua New Guinea": "pg",
+    "Paraguay": "py",
+    "Peru": "pe",
+    "Philippines": "ph",
+    "Poland": "pl",
+    "Portugal": "pt",
+
+    "Qatar": "qa",
+
+    "Romania": "ro",
+    "Russia": "ru",
+    "Rwanda": "rw",
+
+    "Saint Kitts and Nevis": "kn",
+    "Saint Lucia": "lc",
+    "Saint Vincent and the Grenadines": "vc",
+    "Samoa": "ws",
+    "San Marino": "sm",
+    "Sao Tome and Principe": "st",
+    "Saudi Arabia": "sa",
+    "Senegal": "sn",
+    "Serbia": "rs",
+    "Seychelles": "sc",
+    "Sierra Leone": "sl",
+    "Singapore": "sg",
+    "Slovakia": "sk",
+    "Slovenia": "si",
+    "Solomon Islands": "sb",
+    "Somalia": "so",
+    "South Africa": "za",
+    "South Korea": "kr",
+    "South Sudan": "ss",
+    "Spain": "es",
+    "Sri Lanka": "lk",
+    "Sudan": "sd",
+    "Suriname": "sr",
+    "Sweden": "se",
+    "Switzerland": "ch",
+    "Syria": "sy",
+
+    "Taiwan": "tw",
+    "Tajikistan": "tj",
+    "Tanzania": "tz",
+    "Thailand": "th",
+    "Timor-Leste": "tl",
+    "Togo": "tg",
+    "Tonga": "to",
+    "Trinidad and Tobago": "tt",
+    "Tunisia": "tn",
+    "Turkey": "tr",
+    "Türkiye": "tr",
+    "Turkmenistan": "tm",
+    "Tuvalu": "tv",
+
+    "Uganda": "ug",
+    "Ukraine": "ua",
+    "United Arab Emirates": "ae",
+    "United Kingdom": "gb",
+    "UK": "gb",
+    "United States": "us",
+    "United States of America": "us",
+    "USA": "us",
+    "Uruguay": "uy",
+    "Uzbekistan": "uz",
+
+    "Vanuatu": "vu",
+    "Vatican City": "va",
+    "Venezuela": "ve",
+    "Vietnam": "vn",
+
+    "Yemen": "ye",
+
+    "Zambia": "zm",
+    "Zimbabwe": "zw"
+
+};
+
+
+
+        /* =========================================
+           WORLD MAP - RESEARCHERS BY COUNTRY
+        ========================================== */
+
+        function createResearchMap() {
+
+            if (typeof am5 === "undefined" ||
+                typeof am5map === "undefined" ||
+                typeof am5geodata_worldLow === "undefined") {
+                return;
+            }
+
+            const counts = {};
+
+            researchers.forEach(function(person) {
+                const code = mapCountryCode(person);
+                if (!code) return;
+                counts[code] = (counts[code] || 0) + 1;
+            });
+
+            const root = am5.Root.new("research-map");
+
+            const chart = root.container.children.push(
+                am5map.MapChart.new(root, {
+                    panX: "translateX",
+                    panY: "translateY",
+                    wheelX: "none",
+                    wheelY: "zoom",
+                    pinchZoom: true,
+                    homeGeoPoint: { longitude: 15, latitude: 51 },
+                    homeZoomLevel: 4,
+                    projection: am5map.geoNaturalEarth1()
+                })
+            );
+
+            const polygonSeries = chart.series.push(
+                am5map.MapPolygonSeries.new(root, {
+                    geoJSON: am5geodata_worldLow,
+                    exclude: ["AQ"],
+                    valueField: "value",
+                    calculateAggregates: true
+                })
+            );
+
+            polygonSeries.mapPolygons.template.setAll({
+                tooltipHTML: "{name}",
+                tooltip: am5.Tooltip.new(root, {}),
+                cursorOverStyle: "pointer",
+                fill: am5.color(0xdddddd),
+                stroke: am5.color(0xffffff),
+                strokeWidth: 0.7,
+                interactive: true
+            });
+
+            polygonSeries.set("heatRules", [{
+                target: polygonSeries.mapPolygons.template,
+                dataField: "value",
+                min: am5.color(0xf4c542),
+                max: am5.color(0xd94b43),
+                key: "fill"
+            }]);
+
+            const template = polygonSeries.mapPolygons.template;
+            template.adapters.add("tooltipHTML", function(text, target) {
+                const item = target.dataItem;
+                if (!item) return text;
+                const id = String(item.get("id") || (item.dataContext && item.dataContext.id) || "").toUpperCase();
+                const name = item.get("name") || id;
+                const count = counts[id] || 0;
+                const flag = /^[A-Z]{2}$/.test(id)
+                    ? '<img src="https://flagcdn.com/w40/' + id.toLowerCase() + '.png" alt="" style="width:24px;height:auto;vertical-align:middle;margin-right:6px;" onerror="this.style.display=&quot;none&quot;">'
+                    : "";
+                const safeName = String(name).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                return flag + safeName + ": " + count + (count === 1 ? " researcher card" : " researcher cards");
+            });
+            template.events.on("click", function(event) {
+                const item = event.target.dataItem;
+                if (!item) return;
+                const id = String(item.get("id") || (item.dataContext && item.dataContext.id) || "").toUpperCase();
+                if (!id) return;
+                setCountry(activeCountry === id ? null : id, item.get("name") || id);
+                updateResults();
+            });
+            polygonSeries.data.setAll(
+                Object.keys(counts).map(code => ({ id: code, value: counts[code] }))
+            );
+            refreshMapSelection = function() {
+                polygonSeries.mapPolygons.each(function(polygon) {
+                    const selected = activeCountry && polygon.dataItem && polygon.dataItem.get("id") === activeCountry;
+                    polygon.setAll({ stroke: am5.color(selected ? 0x222222 : 0xffffff), strokeWidth: selected ? 3 : 0.7 });
+                });
+            };
+            chart.set("zoomControl", am5map.ZoomControl.new(root, {}));
+            polygonSeries.events.once("datavalidated", function() { chart.goHome(0); });
+            document.getElementById("reset-map").addEventListener("click", function() { chart.goHome(); });
+
+            polygonSeries.appear(700);
+            chart.appear(700, 100);
+        }
+
+
+
+
+        /* =========================================
+           DISPLAY RESEARCHERS
+        ========================================== */
+
+        function displayPeople(list) {
+
+
+            peopleContainer.innerHTML = "";
+
+
+            resultCount.innerHTML = list.length === 0
+                ? "<strong>0 researchers</strong> meet your search criteria. Try changing or clearing your filters."
+                : list.length === 1
+                    ? "<strong>1 researcher</strong> meets your search criteria, scroll below to explore who they are."
+                    : "<strong>" + list.length + " researchers</strong> meet your search criteria, scroll below to explore who they are.";
+
+
+
+            list.forEach(function(person) {
+
+
+                const card =
+                    document.createElement("article");
+
+
+                card.className = "card";
+
+
+
+                /* OPPORTUNITY BADGES */
+
+                let badges = "";
+
+
+                if (person.availableToMentor) {
+
+                    badges +=
+
+                        '<span class="badge mentor">' +
+
+                        'Available to mentor' +
+
+                        '</span>';
+
+                }
+
+
+                if (person.lookingForMentor) {
+
+                    badges +=
+
+                        '<span class="badge mentee">' +
+
+                        'Looking for a mentor' +
+
+                        '</span>';
+
+                }
+
+
+                if (person.lookingForSTSM) {
+
+                    badges +=
+
+                        '<span class="badge stsm-looking">' +
+
+                        'Looking to do an STSM' +
+
+                        '</span>';
+
+                }
+
+
+                if (person.availableToHostSTSM) {
+
+                    badges +=
+
+                        '<span class="badge stsm-host">' +
+
+                        'Available to host an STSM' +
+
+                        '</span>';
+
+                }
+
+
+
+                /* RESEARCH INTERESTS */
+
+                let interests = "";
+
+
+                if (person.interests) {
+
+                    person.interests
+                        .split(";")
+                        .forEach(function(interest) {
+
+
+                            interests +=
+
+                                '<span class="tag">' +
+
+                                interest.trim() +
+
+                                '</span>';
+
+
+                        });
+
+                }
+
+
+
+                /* COUNTRY FLAG */
+
+                const code =
+                    countryCodes[person.country];
+
+
+                let countryDisplay =
+                    person.country || "";
+
+
+                if (code) {
+
+
+                    countryDisplay =
+
+                        '<img ' +
+
+                            'class="country-flag" ' +
+
+                            'src="https://flagcdn.com/w40/' +
+
+                            code +
+
+                            '.png" ' +
+
+                            'alt="' +
+
+                            person.country +
+
+                            ' flag" ' +
+
+                            'onerror="this.style.display=\'none\'"' +
+
+                        '>' +
+
+                        '<span>' +
+
+                            person.country +
+
+                        '</span>';
+
+
+                }
+
+
+
+                const membership = [];
+                if (person.mcMember === true) membership.push("MC member");
+                if (Array.isArray(person.workingGroups) && person.workingGroups.length) {
+                    membership.push("Working groups: " + person.workingGroups.join(", "));
+                }
+                const membershipDisplay = membership.length ? '<p class="membership">' + membership.join(" · ") + '</p>' : "";
+
+                /* BUILD CARD */
+
+                card.innerHTML =
+
+
+                    '<h2>' +
+
+                        person.name +
+
+                    '</h2>' +
+
+
+                    '<div class="country">' +
+
+                        countryDisplay +
+
+                    '</div>' +
+
+
+                    '<p class="role">' +
+
+                        person.role +
+
+                    '</p>' +
+
+
+                    '<p class="institution">' +
+
+                        person.institution +
+
+                    '</p>' +
+
+                    membershipDisplay +
+
+                    '<div>' +
+
+                        badges +
+
+                    '</div>' +
+
+
+                    '<p class="bio">' +
+
+                        person.bio +
+
+                    '</p>' +
+
+
+                    '<div>' +
+
+                        interests +
+
+                    '</div>';
+
+
+
+                peopleContainer.appendChild(
+                    card
+                );
+
+
+            });
+
+
+        }
+
+
+
+        /* Show total membership of each working group. */
+        wgFilterButtons.forEach(function(button) {
+            const wg = button.dataset.wg;
+            const count = researchers.filter(function(person) {
+                return Array.isArray(person.workingGroups) &&
+                    person.workingGroups.some(function(group) {
+                        return String(group).replace(/\s+/g, "").toUpperCase() === wg;
+                    });
+            }).length;
+            button.textContent = wg + " (" + count + ")";
+        });
+
+        /* Display everybody initially */
+
+        displayPeople(
+            researchers
+        );
+
+
+
+        /* =========================================
+           SEARCH + OPPORTUNITY FILTERS
+        ========================================== */
+
+        function updateResults() {
+
+            const searchText =
+                searchBox.value.toLowerCase();
+
+
+            const results =
+                researchers.filter(function(person) {
+
+                    const information =
+                        person.name + " " +
+                        person.country + " " +
+                        person.role + " " +
+                        person.institution + " " +
+                        person.interests + " " +
+                        person.bio + " " +
+                        (Array.isArray(person.workingGroups) ? person.workingGroups.join(" ") : "");
+
+
+                    const matchesSearch =
+                        information
+                            .toLowerCase()
+                            .includes(searchText);
+
+
+                    const matchesFilters =
+                        Array.from(activeFilters).every(function(filterName) {
+                            return person[filterName] === true;
+                        });
+
+
+                    const personWorkingGroups =
+                        Array.isArray(person.workingGroups)
+                            ? person.workingGroups.map(function(wg) {
+                                return String(wg).replace(/\s+/g, "").toUpperCase();
+                            })
+                            : [];
+
+
+                    /* If several WG buttons are selected, show people who
+                       belong to ANY of those selected working groups. */
+                    const matchesWorkingGroups =
+                        activeWGFilters.size === 0 ||
+                        Array.from(activeWGFilters).some(function(wg) {
+                            return personWorkingGroups.includes(wg);
+                        });
+
+
+                    return matchesSearch && matchesFilters && matchesWorkingGroups && (!activeCountry || mapCountryCode(person) === activeCountry);
+
+                });
+
+
+            displayPeople(results);
+        }
+
+
+        searchBox.addEventListener(
+            "input",
+            updateResults
+        );
+
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const filterName = button.dataset.filter;
+
+                if (activeFilters.has(filterName)) {
+                    activeFilters.delete(filterName);
+                    button.classList.remove("active");
+                    button.setAttribute("aria-pressed", "false");
+                } else {
+                    activeFilters.add(filterName);
+                    button.classList.add("active");
+                    button.setAttribute("aria-pressed", "true");
+                }
+
+                updateResults();
+            });
+        });
+
+
+        wgFilterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const wgName = button.dataset.wg;
+
+                if (activeWGFilters.has(wgName)) {
+                    activeWGFilters.delete(wgName);
+                    button.classList.remove("active");
+                    button.setAttribute("aria-pressed", "false");
+                } else {
+                    activeWGFilters.add(wgName);
+                    button.classList.add("active");
+                    button.setAttribute("aria-pressed", "true");
+                }
+
+                updateResults();
+            });
+        });
+
+
+        clearFiltersButton.addEventListener("click", function() {
+
+            activeFilters.clear();
+            activeWGFilters.clear();
+            setCountry(null, "");
+
+            filterButtons.forEach(function(button) {
+                button.classList.remove("active");
+                button.setAttribute("aria-pressed", "false");
+            });
+
+            wgFilterButtons.forEach(function(button) {
+                button.classList.remove("active");
+                button.setAttribute("aria-pressed", "false");
+            });
+
+            updateResults();
+        });
+
+
+
+        document.getElementById("clear-country").addEventListener("click", function() {
+            setCountry(null, "");
+            updateResults();
+        });
+        // Build country shortcuts from the same data and country codes as the map.
+        const countryEntries = new Map();
+        researchers.forEach(function(person) {
+            const code = mapCountryCode(person);
+            if (!code) return;
+            if (!countryEntries.has(code)) {
+                countryEntries.set(code, { name: code === "GB" ? "United Kingdom" : String(person.country).trim(), count: 0 });
+            }
+            countryEntries.get(code).count++;
+        });
+        Array.from(countryEntries.entries()).sort((a, b) => a[1].name.localeCompare(b[1].name)).forEach(function([code, entry]) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "country-filter-button";
+            button.dataset.country = code;
+            button.title = entry.name + ": " + entry.count + (entry.count === 1 ? " researcher" : " researchers");
+            button.setAttribute("aria-label", button.title);
+            button.setAttribute("aria-pressed", "false");
+            const image = document.createElement("img");
+            image.src = "https://flagcdn.com/w40/" + code.toLowerCase() + ".png";
+            image.alt = entry.name;
+            button.appendChild(image);
+            button.addEventListener("click", function() {
+                setCountry(activeCountry === code ? null : code, entry.name);
+                updateResults();
+            });
+            document.getElementById("country-filters").appendChild(button);
+        });
+        // Initialise the optional map only after the directory is working.
+        try { createResearchMap(); } catch (error) { console.warn("Map unavailable", error); }
+    </script>
+
+
+</body>
+
+</html>
